@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101713"><meta name="description" content="วางแผนลดไขมัน สร้างกล้ามเนื้อ อาหาร และสะสมเปลวไฟรายวัน">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>FitFlame — เปลี่ยนทุกวันให้แข็งแรง</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">🔥</span><div><b>FITFLAME</b><small>BUILD YOUR STREAK</small></div></div><button id="installBtn" class="install hidden">ติดตั้งแอป</button></header>
+<main>
+<section class="hero">
+ <div><p class="eyebrow">YOUR DAILY PROGRESS</p><h1>วันนี้คุณจะ<br><em>เก่งขึ้นอีกนิด</em></h1><p class="muted">ทำเป้าหมายให้ครบ สะสมไฟไปทีละวัน</p></div>
+ <div class="streak"><div class="bigfire" id="fire">🔥</div><strong id="streak">0</strong><span>วันต่อเนื่อง</span></div>
+</section>
+<nav class="tabs"><button class="tab active" data-tab="today">วันนี้</button><button class="tab" data-tab="plan">แผนของฉัน</button><button class="tab" data-tab="food">อาหาร</button><button class="tab" data-tab="profile">โปรไฟล์</button></nav>
+<section id="today" class="page active">
+ <div class="sectionhead"><div><p class="eyebrow">DAILY CHECKLIST</p><h2>ภารกิจวันนี้</h2></div><span class="date" id="todayDate"></span></div>
+ <div class="progressbox"><div class="progressrow"><b>ความสำเร็จวันนี้</b><strong id="progressText">0/5</strong></div><div class="bar"><span id="progressBar"></span></div><small id="progressHint">ทำให้ครบทุกข้อเพื่อรับไฟ 1 ดวง</small></div>
+ <div id="tasks" class="tasks"></div>
+ <div class="note">🔥 ไฟจะเพิ่ม 1 ดวงเมื่อทำภารกิจครบทุกข้อในวันนั้น และจะนับวันต่อเนื่องเมื่อสำเร็จติดต่อกัน</div>
+ <div class="sectionhead mt"><div><p class="eyebrow">BODY CHECK</p><h2>บันทึกร่างกาย</h2></div></div>
+ <div class="card weightcard"><label>น้ำหนักวันนี้ (กก.)</label><div class="weightinput"><input id="weightToday" type="number" min="1" max="400" step=".1" placeholder="เช่น 80.5"><button id="saveWeight">บันทึก</button></div><small id="weightMsg">บันทึกเพื่อติดตามแนวโน้มของตัวเอง</small></div>
+</section>
+<section id="plan" class="page">
+ <p class="eyebrow">TRAINING PROGRAM</p><h2>โปรแกรมฝึกประจำสัปดาห์</h2>
+ <p class="muted">ตัวอย่างแผนเริ่มต้น เน้นเวทเทรนนิงร่วมกับคาร์ดิโอ ปรับตามระดับความฟิตได้</p>
+ <div id="workoutPlan" class="planlist"></div>
+ <div class="note">เริ่มจากจำนวนครั้งที่ทำไหว เน้นท่าถูกต้อง พักเมื่อเจ็บหรือเวียนหัว และเพิ่มความหนักทีละน้อย</div>
+</section>
+<section id="food" class="page">
+ <p class="eyebrow">SMART NUTRITION</p><h2>วางแผนอาหาร</h2>
+ <div class="macrogrid"><div class="macro"><small>พลังงานเป้าหมาย</small><b id="calories">—</b><small>kcal / วัน</small></div><div class="macro"><small>โปรตีนแนะนำ</small><b id="protein">—</b><small>กรัม / วัน</small></div></div>
+ <p class="muted tiny">ค่าประมาณเบื้องต้นจากข้อมูลโปรไฟล์ ไม่ใช่ข้อกำหนดทางการแพทย์</p>
+ <div id="mealPlan" class="meals"></div>
+ <div class="card"><h3>หลักการจัดจาน</h3><ul><li>½ จานเป็นผัก</li><li>¼ จานเป็นโปรตีน เช่น ไข่ ไก่ ปลา เต้าหู้</li><li>¼ จานเป็นข้าวหรือแป้ง</li><li>ดื่มน้ำให้เพียงพอ และลดเครื่องดื่มหวาน</li></ul></div>
+</section>
+<section id="profile" class="page">
+ <p class="eyebrow">PERSONAL SETTINGS</p><h2>ข้อมูลของฉัน</h2><p class="muted">กรอกข้อมูลเพื่อคำนวณพลังงานและปรับแผนให้เหมาะสม</p>
+ <div class="card formgrid">
+ <label>อายุ<input id="age" type="number" min="15" max="100" value="20"></label>
+ <label>ส่วนสูง (ซม.)<input id="height" type="number" min="100" max="230" value="180"></label>
+ <label>น้ำหนัก (กก.)<input id="weight" type="number" min="30" max="300" step=".1" value="81"></label>
+ <label>เพศสำหรับสูตรคำนวณ<select id="sex"><option value="male">ชาย</option><option value="female">หญิง</option></select></label>
+ <label>ระดับกิจกรรม<select id="activity"><option value="1.2">นั่งเป็นส่วนใหญ่</option><option value="1.375">ออกกำลัง 1–3 วัน/สัปดาห์</option><option value="1.55" selected>ออกกำลัง 3–5 วัน/สัปดาห์</option><option value="1.725">ออกกำลังหนัก 6–7 วัน/สัปดาห์</option></select></label>
+ <label>เป้าหมาย<select id="goal"><option value="cut">ลดไขมัน รักษากล้ามเนื้อ</option><option value="recomp" selected>ลดไขมันพร้อมสร้างกล้ามเนื้อ</option><option value="gain">เพิ่มกล้ามเนื้อ</option></select></label>
+ </div>
+ <button class="primary full" id="saveProfile">บันทึกและคำนวณแผนใหม่</button>
+ <button class="danger full" id="reset">รีเซ็ตข้อมูลและประวัติทั้งหมด</button>
+ <p class="tiny muted">ข้อมูลเก็บไว้ในอุปกรณ์นี้เป็นหลัก หากล้างข้อมูลเบราว์เซอร์ ประวัติอาจหายได้</p>
+</section>
+<footer>FITFLAME · สม่ำเสมอสำคัญกว่าสมบูรณ์แบบ</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
